@@ -1,28 +1,32 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tic-Tac-Toe</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="game.js" defer></script>
-  </head>
-  <body>
-    <main class="game">
-      <h1>Tic-Tac-Toe</h1>
-      <p id="status" role="status" aria-live="polite">X's turn</p>
-      <div class="board" aria-label="Tic-Tac-Toe board">
-        <button class="square" data-index="0" aria-label="Row 1, column 1"></button>
-        <button class="square" data-index="1" aria-label="Row 1, column 2"></button>
-        <button class="square" data-index="2" aria-label="Row 1, column 3"></button>
-        <button class="square" data-index="3" aria-label="Row 2, column 1"></button>
-        <button class="square" data-index="4" aria-label="Row 2, column 2"></button>
-        <button class="square" data-index="5" aria-label="Row 2, column 3"></button>
-        <button class="square" data-index="6" aria-label="Row 3, column 1"></button>
-        <button class="square" data-index="7" aria-label="Row 3, column 2"></button>
-        <button class="square" data-index="8" aria-label="Row 3, column 3"></button>
-      </div>
-      <button id="restart" class="restart">New game</button>
-    </main>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tic-Tac-Toe Arcade</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="hero"><span class="eyebrow">THE MINI ARCADE</span><h1>Tic-Tac-Toe <span>Deluxe</span></h1><p>Classic strategy or nine boards of chaos. Your move.</p></header>
+    <section class="controls" aria-label="Game settings">
+      <label>Game mode<select id="mode"><option value="classic">Classic 3 × 3</option><option value="ultimate">Ultimate 9 × 9</option></select></label>
+      <label>Opponent<select id="opponent"><option value="human">Two players</option><option value="easy">Computer · Easy</option><option value="hard">Computer · Hard</option></select></label>
+      <button id="new-round" class="secondary" type="button">New round</button>
+    </section>
+    <section class="scoreboard" aria-label="Match scores">
+      <div class="score x-score"><span id="x-label">X · Player 1</span><strong id="x-score">0</strong></div>
+      <div class="score draw-score"><span>Draws</span><strong id="draw-score">0</strong></div>
+      <div class="score o-score"><span id="o-label">O · Player 2</span><strong id="o-score">0</strong></div>
+    </section>
+    <section class="arena" aria-label="Game area">
+      <div class="status-wrap"><div class="turn-dot" id="turn-dot"></div><p id="status" role="status" aria-live="polite">X's turn</p></div>
+      <p id="hint" class="hint">Get three in a row to win.</p>
+      <div id="board" class="board classic" aria-label="Tic-Tac-Toe board"></div>
+      <div class="actions"><button id="restart" type="button" class="primary">Play again</button><button id="reset-scores" type="button" class="text-button">Reset scores</button></div>
+    </section>
+    <details class="rules"><summary>How do I play Ultimate?</summary><p>Win a small board by getting three in a row. Your move sends your opponent to the small board in the matching position. If that destination board is already won or full, they may play in any unfinished board. Claim three small boards in a row to win the match.</p></details>
+  </main>
+</body>
 </html>
