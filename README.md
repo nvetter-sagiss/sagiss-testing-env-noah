@@ -5,6 +5,7 @@ A small, dependency-free browser game for practicing fork, edit, push, and pull 
 ## Play
 
 Open `index.html` in a browser. Two players take turns clicking squares. The first to get three in a row wins. Use **New game** to start over.
+Additionally, there is an Ultimate Mode for nine interconnected tic-tac-toe boards. You can choose to play against a friend, easy AI (random), or hard AI (strategic). A scoreboard tracks the wins and draws.
 
 ## Change the game
 
